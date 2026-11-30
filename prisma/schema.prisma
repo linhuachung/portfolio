@@ -338,6 +338,7 @@ model Contact {
   reply   String?       @db.String // Deprecated: use replies relation instead
   repliedAt DateTime?   // Deprecated: use latest reply createdAt instead
   emailOpenedAt DateTime? // Track when email was opened
+  isTest  Boolean?      @default(false) // Sent by the owner to try the form; kept out of counts
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   replies ContactReply[] // Multiple replies support
@@ -403,4 +404,18 @@ model CvDownload {
   @@index([userId])
   @@index([createdAt])
   @@map("cvDownloads")
+}
+
+// Public site content (profile text, experiences, projects, skills, education,
+// about, services). One document per section; the site reads it through /api/content
+// and the admin edits it through /api/admin/content/[key].
+model SiteContent {
+  id   String @id @default(auto()) @map("_id") @db.ObjectId
+  key  String @unique
+  data Json
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("siteContent")
 }
