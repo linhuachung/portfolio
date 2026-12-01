@@ -20,18 +20,18 @@ export const AvatarImage = styled( Avatar, { shouldForwardProp: prop => !['$size
 } ) );
 
 // The photo and its frame: the wrapper takes the photo's size (also when a breakpoint resizes it),
-// and the frame sits 7px outside it.
+// and the frame sits `$gap` px outside it.
 export const RingFrame = styled( Box )( {
   position: 'relative',
   display: 'inline-grid',
   flex: '0 0 auto'
 } );
 
-export const Ring = styled( Box )( ( { theme } ) => ( {
+export const Ring = styled( Box, { shouldForwardProp: prop => prop !== '$gap' } )( ( { theme, $gap = 7 } ) => ( {
   position: 'absolute',
-  inset: -7,
-  width: 'calc(100% + 14px)',
-  height: 'calc(100% + 14px)',
+  inset: -$gap,
+  width: `calc(100% + ${$gap * 2}px)`,
+  height: `calc(100% + ${$gap * 2}px)`,
   overflow: 'visible',
   pointerEvents: 'none',
   color: theme.palette.primary.main,

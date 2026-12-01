@@ -5,7 +5,8 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
 import { AnimatedPanel, PageHeading } from '../../styles/PublicLayout.styles';
-import { EASE_OUT, enterChildren, riseIn, stagger } from '../../styles/motion';
+import { SideRail } from '../SideRail';
+import { EASE_OUT, riseIn, stagger } from '../../styles/motion';
 
 const NARROW = '@media (max-width: 680px)';
 const SHORT_OR_LANDSCAPE = '@media (max-height: 600px), (max-height: 430px) and (orientation: landscape)';
@@ -139,59 +140,17 @@ export const CareerStats = styled( Box )( ( { theme } ) => ( {
   '@media (max-width: 860px), (max-height: 620px)': { display: 'none' }
 } ) );
 
-export const ResumeRail = styled( Box )( ( { theme } ) => ( {
-  ...enterChildren( { count: 4, step: 70, base: 160, duration: 460 } ),
-  display: 'grid',
-  alignContent: 'start',
-  paddingTop: '1rem',
-  borderRight: `1px solid ${theme.palette.divider}`,
-  '@media (max-width: 900px)': {
-    display: 'flex',
-    paddingTop: '.4rem',
-    borderRight: 0,
-    borderBottom: `1px solid ${theme.palette.divider}`
+// The section list is the shared side rail (the same as Expertise): a row of tabs from 900px down,
+// and on phones the four share the width equally without their numbers.
+export const RAIL_ROW_QUERY = '@media (max-width: 900px)';
+export const ResumeRail = styled( SideRail )( {
+  [NARROW]: {
+    '& [data-rail-item]': { gridTemplateColumns: 'auto', justifyContent: 'center', justifyItems: 'center', paddingInline: '.2rem' },
+    '& [data-rail-number]': { display: 'none' }
   },
-  '@media (max-width: 680px)': { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)' }
-} ) );
-
-export const RailButton = styled( Button )( ( { theme } ) => ( {
-  minHeight: 48,
-  display: 'grid',
-  gridTemplateColumns: '2rem 1fr',
-  alignItems: 'center',
-  justifyContent: 'initial',
-  borderRadius: 8,
-  padding: '.4rem .8rem .4rem 0',
-  color: theme.palette.text.secondary,
-  textAlign: 'left',
-  textTransform: 'capitalize',
-  position: 'relative',
-  transition: 'color 160ms ease, background-color 160ms ease',
-  '&::after': {
-    position: 'absolute',
-    top: '22%',
-    bottom: '22%',
-    right: -1,
-    width: 2,
-    content: '""',
-    borderRadius: 2,
-    backgroundColor: theme.palette.primary.main,
-    transform: 'scaleY(0)',
-    transition: `transform 260ms ${EASE_OUT}`
-  },
-  '&[aria-current="page"]::after': { transform: 'none' },
-  '& span': { color: theme.palette.text.secondary, fontFamily: 'var(--portfolio-mono), monospace', fontSize: '.6875rem' },
-  '&[aria-current="page"]': { color: theme.palette.text.primary, fontWeight: 620 },
-  '&[aria-current="page"] span': { color: theme.palette.primary.main },
-  '@media (max-width: 900px)': {
-    minHeight: 44, gridTemplateColumns: 'auto auto', gap: '.35rem', padding: '.35rem .65rem', fontSize: '.8125rem',
-    '&::after': { top: 'auto', right: '18%', bottom: -1, left: '18%', width: 'auto', height: 2, transform: 'scaleX(0)' },
-    '&[aria-current="page"]::after': { transform: 'none' }
-  },
-  '@media (max-width: 680px)': { width: '100%', justifyContent: 'center', paddingInline: '.2rem', '& span': { display: 'none' } },
-  '@media (max-width: 360px)': { fontSize: '.75rem' },
-  '@media (max-height: 430px) and (orientation: landscape)': { minHeight: 36 }
-} ) );
+  '@media (max-width: 360px)': { '& [data-rail-item]': { fontSize: '.75rem' } },
+  '@media (max-height: 430px) and (orientation: landscape)': { '& [data-rail-item]': { minHeight: 36 } }
+} );
 
 export const ResumeContent = styled( AnimatedPanel )( {
   minWidth: 0,

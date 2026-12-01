@@ -6,13 +6,13 @@ import { createAppTheme } from '../src/shared/theme/createAppTheme.js';
 
 const expectedColors = {
   light: {
-    primary: '#0b6547',
-    secondary: '#4e675a',
-    success: '#2f6a4b',
-    info: '#2e6870',
-    warning: '#7b5a20',
-    error: '#93483e',
-    controlSurface: '#f8f5ed'
+    primary: '#065a37',
+    secondary: '#7e520f',
+    success: '#346816',
+    info: '#1a5680',
+    warning: '#8f4d00',
+    error: '#a52e1c',
+    controlSurface: '#f2f4f3'
   },
   dark: {
     primary: '#72d1a2',

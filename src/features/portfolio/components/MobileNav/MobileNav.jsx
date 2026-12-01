@@ -9,9 +9,10 @@ import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import Box from '@mui/material/Box';
-import { BrandLink, BrandMark, BrandName, MenuButton, MobileBrand, MobileDrawer, MobileLinks } from '../../styles/Navigation.styles';
+import ProfileAvatar from '../ProfileAvatar';
+import { BrandLink, BrandName, MenuButton, MobileBrand, MobileDrawer, MobileLinks } from '../../styles/Navigation.styles';
 
-function MobileNav( { links, name = 'Lin Hua Chung', title = 'Frontend Engineer' } ) {
+function MobileNav( { links, name = 'Lin Hua Chung', title = 'Frontend Engineer', avatar = '' } ) {
   const pathname = usePathname();
   const [open, setOpen] = useState( false );
 
@@ -36,7 +37,7 @@ function MobileNav( { links, name = 'Lin Hua Chung', title = 'Frontend Engineer'
         </IconButton>
         <MobileBrand>
           <BrandLink component={ NextLink } href="/" aria-label={ `${name}, home` } onClick={ () => setOpen( false ) }>
-            <BrandMark component="span" data-mark aria-hidden="true">LC</BrandMark>
+            <ProfileAvatar src={ avatar } size={ 34 } ring ringGap={ 4 } data-mark/>
             <BrandName component="span" aria-hidden="true">
               <Box component="span">{ name }</Box>
               <Box component="span">{ title }</Box>

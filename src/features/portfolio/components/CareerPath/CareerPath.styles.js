@@ -14,7 +14,7 @@ export const PathList = styled( Box )( ( { theme } ) => ( {
   // The line runs from the first logo's centre to the last one's.
   '&::before': {
     position: 'absolute',
-    top: 17,
+    top: 15,
     right: 'calc(12.5% - 2px)',
     left: 'calc(12.5% - 2px)',
     height: 2,
@@ -45,8 +45,8 @@ export const PathStop = styled( Box )( ( { theme } ) => ( {
 
 export const PathLogo = styled( Box )( ( { theme } ) => ( {
   position: 'relative',
-  width: 36,
-  height: 36,
+  width: 32,
+  height: 32,
   display: 'grid',
   placeItems: 'center',
   overflow: 'hidden',
@@ -62,7 +62,7 @@ export const PathCompany = styled( Box )( ( { theme } ) => ( {
   maxWidth: '100%',
   overflow: 'hidden',
   color: theme.palette.text.primary,
-  fontSize: '.8125rem',
+  fontSize: '.75rem',
   fontWeight: 620,
   lineHeight: 1.2,
   textOverflow: 'ellipsis',
