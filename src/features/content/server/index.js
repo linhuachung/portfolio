@@ -3,3 +3,4 @@ export { getSectionVersion, getSiteContent, updateSiteContent } from './site-con
 export { CONTENT_TAG } from './content-tag';
 export { fetchSiteContent } from './fetch-site-content';
 export { readPublicContent } from './public-content';
+export { avatarIcons } from './avatar-icons';

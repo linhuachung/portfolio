@@ -10,8 +10,9 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef } from 'react';
 import { Kicker } from '../../styles/PublicLayout.styles';
 import { ResumeScreen } from '../../styles/Resume.styles';
-import { CareerStats, CompactCareer, CvButton, CvLinks, HeadingAside, HeadingIdentity, IdentityLine, RailButton, ResumeContent, ResumeHeading, ResumeRail, ResumeTitle } from './ResumeContentView.styles';
+import { CareerStats, CompactCareer, CvButton, CvLinks, HeadingAside, HeadingIdentity, IdentityLine, RAIL_ROW_QUERY, ResumeContent, ResumeHeading, ResumeRail, ResumeTitle } from './ResumeContentView.styles';
 import ProfileAvatar from '../ProfileAvatar';
+import { SideRailItem } from '../SideRail';
 import CountUp from '../CountUp';
 import SocialLinks from '../SocialLinks';
 import { buildCareerTimeline } from '../../utils/career';
@@ -171,20 +172,15 @@ export default function ResumeContentView() {
         </HeadingAside>
       </ResumeHeading>
 
-      <ResumeRail component="nav" aria-label="Resume sections">
+      <ResumeRail component="nav" aria-label="Resume sections" horizontalAt={ RAIL_ROW_QUERY }>
         { resumeSections.map( ( item, index ) => (
-          <RailButton
+          <SideRailItem
             key={ item }
-            type="button"
             aria-current={ item === section ? 'page' : undefined }
             onClick={ () => updateState( { section: item } ) }
-          >
-            <Typography component="span">
-              0
-              { index + 1 }
-            </Typography>
-            { capitalize( item ) }
-          </RailButton>
+            number={ String( index + 1 ).padStart( 2, '0' ) }
+            label={ capitalize( item ) }
+          />
         ) ) }
       </ResumeRail>
 

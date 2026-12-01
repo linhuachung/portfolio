@@ -31,10 +31,11 @@ export const HeaderInner = styled( Box )( {
 export const BrandLink = styled( Link )( ( { theme } ) => ( {
   display: 'inline-flex',
   alignItems: 'center',
-  gap: '.7rem',
+  gap: '.95rem',
   borderRadius: 8,
   color: theme.palette.text.primary,
   textDecoration: 'none',
+  '& > :first-of-type': { marginLeft: 4 },
   '&:hover [data-mark]': { backgroundColor: theme.palette.primary.main },
   '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 3 }
 } ) );

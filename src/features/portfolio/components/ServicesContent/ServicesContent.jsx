@@ -10,7 +10,8 @@ import { Kicker, PageHeading, SectionTitle } from '../../styles/PublicLayout.sty
 import { ServicesScreen } from '../../styles/Services.styles';
 import { createQueryHref, getAllowedValue } from '../../utils/url-state';
 import CappedList from '../CappedList';
-import { CapabilityList, DetailCopy, DetailPanel, DiscussAction, EvidenceCard, EvidenceLink, EvidenceRole, EvidenceStack, SelectorLayout, ServiceButton, ServiceSelector, ServiceTitle } from './ServicesContent.styles';
+import { SideRailItem } from '../SideRail';
+import { CapabilityList, DetailCopy, DetailPanel, DiscussAction, EvidenceCard, EvidenceLink, EvidenceRole, EvidenceStack, SelectorLayout, SERVICE_ROW_QUERY, ServiceSelector, ServiceTitle } from './ServicesContent.styles';
 
 
 const compactServiceLabels = {
@@ -73,24 +74,22 @@ export default function ServicesContent() {
       </PageHeading>
 
       <SelectorLayout>
-        <ServiceSelector component="ol" role="tablist" aria-label="Capabilities">
+        <ServiceSelector component="ol" role="tablist" aria-label="Capabilities" horizontalAt={ SERVICE_ROW_QUERY }>
           { services.map( service => (
             <Box component="li" key={ service.slug } role="presentation">
-              <ServiceButton
+              <SideRailItem
                 id={ `service-tab-${service.slug}` }
-                type="button"
                 role="tab"
                 aria-selected={ service.slug === selectedSlug }
                 aria-label={ service.title }
                 aria-controls="service-panel"
                 tabIndex={ service.slug === selectedSlug ? 0 : -1 }
                 onKeyDown={ onTabKeyDown }
-                onClick={ () => selectService(service.slug) }
-              >
-                <Typography component="span" data-service-number>{ service.number }</Typography>
-                <Typography component="span" data-service-label>{ service.title }</Typography>
-                <Typography component="span" data-service-compact>{ compactServiceLabels[service.slug] || service.title }</Typography>
-              </ServiceButton>
+                onClick={ () => selectService( service.slug ) }
+                number={ service.number }
+                label={ service.title }
+                compactLabel={ compactServiceLabels[service.slug] || service.title }
+              />
             </Box>
           ) ) }
         </ServiceSelector>

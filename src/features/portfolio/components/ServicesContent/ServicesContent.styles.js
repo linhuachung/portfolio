@@ -5,6 +5,7 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
 import { AnimatedPanel, TextLink } from '../../styles/PublicLayout.styles';
+import { SideRail } from '../SideRail';
 import { EASE_OUT, enterItems, riseIn } from '../../styles/motion';
 
 const NARROW = '@media (max-width: 680px)';
@@ -20,74 +21,15 @@ export const SelectorLayout = styled( Box )( {
   [LANDSCAPE]: { gridTemplate: '1fr / minmax(140px, .34fr) minmax(0, 1fr)' }
 } );
 
-export const ServiceSelector = styled( Box )( ( { theme } ) => ( {
-  ...enterItems( '& > li:nth-child({n})', { count: 4, step: 80, base: 120 } ),
-  display: 'grid',
-  alignContent: 'start',
-  margin: 0,
-  padding: '0 0 1rem 0',
-  listStyle: 'none',
-  borderRight: `1px solid ${theme.palette.divider}`,
-  [NARROW]: {
-    gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-    paddingTop: 0,
-    borderRight: 0,
-    borderBottom: `1px solid ${theme.palette.divider}`
-  },
+// The capability list is the shared side rail; it turns into a row of tabs on phones.
+export const SERVICE_ROW_QUERY = NARROW;
+export const ServiceSelector = styled( SideRail )( {
+  [NARROW]: { paddingBottom: '1rem' },
+  // Landscape phones keep the list down the side, a size smaller.
   [LANDSCAPE]: {
-    gridTemplateColumns: '1fr',
-    paddingTop: 0,
-    borderRight: `1px solid ${theme.palette.divider}`,
-    borderBottom: 0
+    '& [data-rail-item]': { minHeight: 40, gridTemplateColumns: '1.6rem minmax(0, 1fr)', justifyItems: 'start', padding: '.25rem .5rem 0 0', fontSize: '.75rem', lineHeight: 1.2 }
   }
-} ) );
-
-export const ServiceButton = styled( Button )( ( { theme } ) => ( {
-  width: '100%',
-  minWidth: 0,
-  minHeight: 56,
-  display: 'grid',
-  gridTemplateColumns: '2.1rem 1fr',
-  alignItems: 'center',
-  justifyContent: 'initial',
-  borderTop: `1px solid ${theme.palette.divider}`,
-  borderRadius: 8,
-  padding: '.5rem 1rem .5rem 1rem',
-  margin: '0 0 .2rem 0',
-  color: theme.palette.text.secondary,
-  textAlign: 'left',
-  textTransform: 'none',
-  fontSize: '.9375rem',
-  '& [data-service-number]': { color: theme.palette.text.secondary, fontFamily: 'var(--portfolio-mono), monospace', fontSize: '.6875rem', lineHeight: 1 },
-  '& [data-service-label], & [data-service-compact]': { fontSize: 'inherit', lineHeight: 'inherit' },
-  '& [data-service-compact]': { display: 'none' },
-  transition: 'color 200ms ease, background-color 240ms ease',
-  '&:hover': { color: theme.palette.text.primary, backgroundColor: theme.palette.action.hover },
-  '&[aria-selected="true"]': { color: theme.palette.text.primary, fontWeight: 620, backgroundColor: alpha( theme.palette.primary.main, .08 ) },
-  '&[aria-selected="true"] [data-service-number]': { color: theme.palette.primary.main },
-  [NARROW]: {
-    minHeight: 44,
-    gridTemplateColumns: '1.6rem minmax(0, 1fr)',
-    justifyItems: 'start',
-    borderTop: 0,
-    padding: '.35rem .5rem',
-    fontSize: '.8125rem',
-    lineHeight: 1.15,
-    '& [data-service-label]': { display: 'none' },
-    '& [data-service-compact]': { display: 'block', whiteSpace: 'nowrap' }
-  },
-  [LANDSCAPE]: {
-    minHeight: 40,
-    gridTemplateColumns: '1.6rem minmax(0, 1fr)',
-    justifyItems: 'start',
-    borderTop: `1px solid ${theme.palette.divider}`,
-    padding: '.25rem .5rem 0 0',
-    fontSize: '.75rem',
-    lineHeight: 1.2,
-    '& [data-service-label]': { display: 'block' },
-    '& [data-service-compact]': { display: 'none' }
-  }
-} ) );
+} );
 
 export const DetailPanel = styled( AnimatedPanel )( {
   minHeight: 0,

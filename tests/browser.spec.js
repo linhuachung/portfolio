@@ -558,19 +558,19 @@ test( 'public contact fields and portal menus inherit the light form palette', a
 
   const name = page.getByLabel( 'Full Name' );
   await expect.poll( () => name.evaluate( input => getComputedStyle( input.closest( '.MuiOutlinedInput-root' ) ).backgroundColor ) )
-    .toBe( 'rgb(248, 245, 237)' );
+    .toBe( 'rgb(242, 244, 243)' );
   await name.focus();
   await expect.poll( () => name.evaluate( input => getComputedStyle( input.closest( '.MuiOutlinedInput-root' ).querySelector( '.MuiOutlinedInput-notchedOutline' ) ).borderColor ) )
-    .toBe( 'rgb(11, 101, 71)' );
+    .toBe( 'rgb(6, 90, 55)' );
 
   const topic = page.getByRole( 'combobox', { name: 'Conversation topic' } );
   await topic.click();
   const menu = page.locator( '.MuiMenu-paper' );
   await expect( menu ).toBeVisible();
   await expect.poll( () => menu.evaluate( element => getComputedStyle( element ).backgroundColor ) )
-    .toBe( 'rgb(233, 228, 217)' );
+    .toBe( 'rgb(237, 240, 238)' );
   await expect.poll( () => page.getByRole( 'option' ).first().evaluate( element => getComputedStyle( element ).color ) )
-    .toBe( 'rgb(23, 25, 21)' );
+    .toBe( 'rgb(16, 21, 18)' );
 } );
 
 test( 'skip navigation and non-auth form fields follow interface guidance', async ( { page } ) => {

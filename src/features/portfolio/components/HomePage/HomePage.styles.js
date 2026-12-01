@@ -176,14 +176,14 @@ export const SectionLabel = styled( Typography )( ( { theme } ) => ( {
 // Photo, name, current role and place, with the live "Building at" status on the right.
 export const Identity = styled( Box )( ( { theme } ) => ( {
   display: 'grid',
-  gridTemplateColumns: 'auto minmax(0, 1fr) auto',
+  gridTemplateColumns: 'auto minmax(0, 1fr)',
   alignItems: 'center',
-  gap: '1.1rem',
+  gap: '1.4rem',
   '& p': { margin: 0 },
-  '& p:first-of-type': { color: theme.palette.text.primary, fontSize: 'clamp(1.25rem, 1.7vw, 1.5rem)', fontWeight: 620, letterSpacing: '-.02em', lineHeight: 1.2 },
-  '& p:nth-of-type(2)': { marginTop: '.25rem', color: theme.palette.text.secondary, fontSize: '.9375rem', lineHeight: 1.35 },
-  '& p:nth-of-type(3)': { display: 'flex', alignItems: 'center', gap: '.3rem', marginTop: '.15rem', color: theme.palette.text.secondary, fontSize: '.8125rem', lineHeight: 1.35 },
-  '& p:nth-of-type(3) svg': { fontSize: '.95rem' },
+  '& p:first-of-type': { color: theme.palette.text.primary, fontSize: 'clamp(1.5rem, 2.2vw, 2.125rem)', fontWeight: 650, letterSpacing: '-.02em', lineHeight: 1.2 },
+  '& p:nth-of-type(2)': { marginTop: '.35rem', color: theme.palette.text.secondary, fontSize: '1.0625rem', lineHeight: 1.35 },
+  '& p:nth-of-type(3)': { display: 'flex', alignItems: 'center', gap: '.3rem', marginTop: '.25rem', color: theme.palette.text.secondary, fontSize: '.9375rem', lineHeight: 1.35 },
+  '& p:nth-of-type(3) svg': { fontSize: '1.05rem' },
   [NARROW]: { gridTemplateColumns: 'auto minmax(0, 1fr)', gap: '.8rem', '& p:first-of-type': { fontSize: '1.125rem' }, '& p:nth-of-type(2)': { fontSize: '.8125rem' }, '& p:nth-of-type(3)': { fontSize: '.75rem' } },
   [LANDSCAPE]: { gridTemplateColumns: 'auto minmax(0, 1fr)', gap: '.6rem', '& p:first-of-type': { fontSize: '.9375rem' }, '& p:nth-of-type(2), & p:nth-of-type(3)': { fontSize: '.75rem' } },
   // Smaller photo where the card has to share the screen.
@@ -195,7 +195,8 @@ export const Identity = styled( Box )( ( { theme } ) => ( {
 } ) );
 
 export const StatusPill = styled( Box )( ( { theme } ) => ( {
-  alignSelf: 'start',
+  width: 'fit-content',
+  marginBottom: '.55rem',
   display: 'inline-flex',
   alignItems: 'center',
   gap: '.5rem',
@@ -241,9 +242,9 @@ export const CvRow = styled( Box )( {
 
 export const CvAction = styled( ResumeLink )( ( { theme } ) => ( {
   ...actionBase( theme ),
-  minHeight: 44,
-  padding: '0 .9rem',
-  fontSize: '.875rem',
+  minHeight: 40,
+  padding: '0 .85rem',
+  fontSize: '.8125rem',
   color: theme.palette.text.primary,
   backgroundColor: 'transparent',
   '&:hover': { color: theme.palette.background.default, backgroundColor: theme.palette.text.primary },
@@ -263,7 +264,7 @@ export const StatGrid = styled( Box )( ( { theme } ) => ( {
   '& > li': { minWidth: 0, display: 'grid', justifyItems: 'center', alignContent: 'start', gap: '.35rem', paddingInline: '.5rem', textAlign: 'center', animation: `${riseIn} 520ms ${EASE_OUT} backwards` },
   ...stagger( { count: 3, step: 90, base: 480, selector: '& > li:nth-child({n})' } ),
   '& > li + li': { borderLeft: `1px solid ${theme.palette.divider}` },
-  '& [data-value]': { color: theme.palette.text.primary, fontSize: 'clamp(1.875rem, 2.6vw, 2.375rem)', fontWeight: 650, fontVariantNumeric: 'tabular-nums', letterSpacing: '-.04em', lineHeight: 1 },
+  '& [data-value]': { color: theme.palette.text.primary, fontSize: 'clamp(1.5rem, 2.1vw, 1.875rem)', fontWeight: 650, fontVariantNumeric: 'tabular-nums', letterSpacing: '-.04em', lineHeight: 1 },
   '& [data-label]': { color: theme.palette.text.secondary, fontFamily: 'var(--portfolio-mono), monospace', fontSize: '.6875rem', letterSpacing: '.1em', lineHeight: 1.3, textTransform: 'uppercase' },
   '& [data-detail]': { maxWidth: '100%', overflow: 'hidden', borderRadius: 999, padding: '.1rem .5rem', color: theme.palette.primary.main, backgroundColor: alpha( theme.palette.primary.main, .1 ), fontSize: '.6875rem', fontWeight: 600, lineHeight: 1.4, textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
   [NARROW]: { '& [data-value]': { fontSize: '1.625rem' }, '& [data-label]': { fontSize: '.625rem' }, '& [data-detail]': { display: 'none' } },

@@ -1,38 +1,42 @@
 import { alpha, createTheme } from '@mui/material/styles';
 
+// Light: a soft cool grey-green page, cards only a step lighter with a hairline border, inputs a
+// touch brighter again; no large area is pure white, so the page is calm rather than glaring.
+// Ink text, near-black primary buttons, and one emerald accent for links, focus and active states.
+// Every text colour passes WCAG AA on the page, the card and the raised surface.
 const lightPalette = {
-  background: { default: '#f3f0e8', paper: '#e9e4d9' },
-  text: { primary: '#171915', secondary: '#62665d' },
-  primary: { main: '#0b6547', contrastText: '#f3f0e8' },
-  secondary: { main: '#4e675a', contrastText: '#f8f5ed' },
-  success: { main: '#2f6a4b', contrastText: '#f8f5ed' },
-  info: { main: '#2e6870', contrastText: '#f8f5ed' },
-  warning: { main: '#7b5a20', contrastText: '#f8f5ed' },
-  error: { main: '#93483e', contrastText: '#f8f5ed' },
+  background: { default: '#e4e8e5', paper: '#edf0ee', raised: '#dbe0dc' },
+  text: { primary: '#101512', secondary: '#3c4540' },
+  primary: { main: '#065a37', light: '#3fb585', dark: '#044129', contrastText: '#ffffff' },
+  secondary: { main: '#7e520f', contrastText: '#ffffff' },
+  success: { main: '#346816', contrastText: '#ffffff' },
+  info: { main: '#1a5680', contrastText: '#ffffff' },
+  warning: { main: '#8f4d00', contrastText: '#ffffff' },
+  error: { main: '#a52e1c', contrastText: '#ffffff' },
   action: {
-    active: '#62665d',
-    hover: 'rgba(11, 101, 71, .08)',
-    hoverOpacity: .08,
-    selected: 'rgba(11, 101, 71, .14)',
-    selectedOpacity: .14,
-    disabled: 'rgba(98, 102, 93, .58)',
-    disabledBackground: 'rgba(98, 102, 93, .12)',
-    disabledOpacity: .58,
-    focus: 'rgba(11, 101, 71, .16)',
+    active: '#3c4540',
+    hover: 'rgba(16, 21, 18, .05)',
+    hoverOpacity: .05,
+    selected: 'rgba(6, 90, 55, .1)',
+    selectedOpacity: .1,
+    disabled: 'rgba(60, 69, 64, .5)',
+    disabledBackground: 'rgba(60, 69, 64, .1)',
+    disabledOpacity: .5,
+    focus: 'rgba(6, 90, 55, .16)',
     focusOpacity: .16,
     activatedOpacity: .18
   },
   control: {
-    surface: '#f8f5ed',
-    surfaceHover: '#fdfaf2',
-    surfaceDisabled: '#e4dfd4',
-    border: 'rgba(23, 25, 21, .38)',
-    borderHover: 'rgba(23, 25, 21, .68)',
-    borderDisabled: 'rgba(23, 25, 21, .18)',
-    placeholder: '#62665d',
-    disabledText: 'rgba(98, 102, 93, .58)'
+    surface: '#f2f4f3',
+    surfaceHover: '#f6f7f6',
+    surfaceDisabled: '#dbe0dc',
+    border: '#737c77',
+    borderHover: '#535c57',
+    borderDisabled: 'rgba(16, 21, 18, .12)',
+    placeholder: '#535c57',
+    disabledText: 'rgba(60, 69, 64, .5)'
   },
-  divider: 'rgba(23, 25, 21, .22)'
+  divider: '#c7cec9'
 };
 
 const darkPalette = {

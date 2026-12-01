@@ -1,7 +1,7 @@
 import AnalyticsTracker from '@/features/analytics/components/AnalyticsTracker';
 import ContentUnavailable from '@/features/content/components/ContentUnavailable';
 import SiteContentProvider from '@/features/content/components/SiteContentProvider';
-import { fetchSiteContent } from '@/features/content/server';
+import { avatarIcons, fetchSiteContent } from '@/features/content/server';
 import Header from '@/features/portfolio/components/Header';
 import MotionKeyframes from '@/features/portfolio/components/MotionKeyframes';
 import { LINKS } from '@/features/portfolio/constants/navigation';
@@ -31,7 +31,8 @@ export async function generateMetadata() {
   await connection();
   const content = await loadContent();
   const description = content?.profile?.headline?.trim();
-  return description ? { description } : {};
+  const icons = await avatarIcons();
+  return { ...( description && { description } ), ...( icons && { icons } ) };
 }
 
 export default async function RootLayout( { children } ) {
@@ -42,7 +43,7 @@ export default async function RootLayout( { children } ) {
       <AnalyticsTracker />
       <MotionKeyframes/>
       <SkipLink href="#main-content">Skip to content</SkipLink>
-      <Header links={ LINKS } name={ content?.profile?.name || undefined } title={ content?.profile?.role || undefined } />
+      <Header links={ LINKS } name={ content?.profile?.name || undefined } title={ content?.profile?.role || undefined } avatar={ content?.profile?.avatar || '' } />
       <ViewportMain component="main" id="main-content" tabIndex="-1">
         { content ? <SiteContentProvider content={ content }>{ children }</SiteContentProvider> : <ContentUnavailable /> }
       </ViewportMain>

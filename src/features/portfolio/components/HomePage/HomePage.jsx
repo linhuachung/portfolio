@@ -69,8 +69,14 @@ export default function Home() {
       <ProfileCard component="aside" aria-label="Professional identity">
         <CardSection>
           <Identity>
-            <ProfileAvatar size={ 84 } priority ring/>
+            <ProfileAvatar size={ 128 } priority ring ringGap={ 9 }/>
             <Box>
+              <StatusPill component="span">
+                { lead?.isCurrent && <LiveDot aria-hidden="true"/> }
+                { lead?.isCurrent ? 'Building at' : 'Previously at' }
+                { ' ' }
+                { lead?.shortLabel }
+              </StatusPill>
               <Typography component="p">{ profile.name }</Typography>
               <Typography component="p">
                 { lead?.role }
@@ -84,12 +90,6 @@ export default function Home() {
                 { profile.location }
               </Typography>
             </Box>
-            <StatusPill component="span">
-              { lead?.isCurrent && <LiveDot aria-hidden="true"/> }
-              { lead?.isCurrent ? 'Building at' : 'Previously at' }
-              { ' ' }
-              { lead?.shortLabel }
-            </StatusPill>
           </Identity>
           <SocialLinks/>
         </CardSection>
