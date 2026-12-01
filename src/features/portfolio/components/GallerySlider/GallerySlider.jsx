@@ -98,7 +98,8 @@ export default function GallerySlider( { images, label, size, startIndex = 0, on
                     if ( naturalWidth && naturalHeight ) {setRatios( current => ( current[position] ? current : { ...current, [position]: naturalWidth / naturalHeight } ) );}
                   } }
                 />
-                { onOpen && <SlideButton aria-label={ `Enlarge image ${position + 1} of ${count}` } tabIndex={ position === index ? 0 : -1 } onClick={ () => onOpen( position ) } /> }
+                { /* Only the image in the frame can be enlarged: the others sit outside it, so they carry no button to reach. */ }
+                { onOpen && position === index && <SlideButton aria-label={ `Enlarge image ${position + 1} of ${count}` } onClick={ () => onOpen( position ) } /> }
               </Slide>
             ) ) }
           </Track>
