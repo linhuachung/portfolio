@@ -409,7 +409,7 @@ test( 'resume skills pair every label with a decorative icon', async ( { page } 
   // No computed year counts: they read inconsistently against LinkedIn and the CV.
   await expect( react ).not.toContainText( 'yrs' );
   await expect( page.getByRole( 'list', { name: 'Also used skills' } ) ).toContainText( 'AngularJS' );
-  await expect( page.getByRole( 'list', { name: 'Current stack at NAB' } ).getByRole( 'listitem' ) ).toHaveCount( 4 );
+  await expect( page.getByRole( 'list', { name: 'Current stack at NAB' } ).getByRole( 'listitem' ) ).toHaveCount( 5 );
   expect( await icons.evaluateAll( elements => elements.every( icon => icon.getAttribute( 'aria-hidden' ) === 'true' ) ) ).toBe( true );
   await expect( page.getByRole( 'list', { name: 'Frontend skills' } ).getByText( 'TypeScript', { exact: true } ) ).toBeVisible();
   await expect( page.getByText( 'Accessibility', { exact: true } ) ).toBeVisible();

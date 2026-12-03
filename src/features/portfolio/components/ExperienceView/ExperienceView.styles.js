@@ -154,14 +154,14 @@ export const PanelTabs = styled( Box )( ( { theme } ) => ( {
   position: 'relative',
   alignSelf: 'start',
   display: 'grid',
-  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gridTemplateColumns: 'repeat(var(--count, 2), minmax(0, 1fr))',
   borderBottom: `1px solid ${theme.palette.divider}`,
   // One underline that slides to the selected tab (`--active` is its index); transform only.
   '&::after': {
     position: 'absolute',
     bottom: -1,
     left: 0,
-    width: '50%',
+    width: 'calc(100% / var(--count, 2))',
     height: 2,
     content: '""',
     backgroundColor: theme.palette.primary.main,

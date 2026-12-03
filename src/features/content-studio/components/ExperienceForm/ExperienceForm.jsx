@@ -19,6 +19,7 @@ import MonthField from '../MonthField';
 import SuggestField from '../SuggestField';
 import TechnologyPicker from '../TechnologyPicker';
 import UploadField from '../UploadField';
+import VisibilityField from '../VisibilityField';
 
 const labelAbove = { inputLabel: { shrink: true } };
 
@@ -40,6 +41,12 @@ export default function ExperienceForm( { value, onChange, errors = {}, context 
 
   return (
     <Box sx={ { display: 'grid', gap: 3 } }>
+      <VisibilityField
+        hidden={ Boolean( value.hidden ) }
+        onChange={ next => set( 'hidden', next || undefined ) }
+        shownHint="On the résumé, the timeline and the home page, with its projects."
+        hiddenHint="Kept here only: the company and all of its projects are left off the public site."
+      />
       <FormSection title="Company">
         { !value.logo && <Alert severity="info" variant="outlined">The logo is required: the timeline shows it. Upload it below, or reuse one you already have.</Alert> }
         <Box sx={ { display: 'grid', gap: .75 } }>
