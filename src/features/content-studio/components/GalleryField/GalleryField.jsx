@@ -17,6 +17,8 @@ import { FILE_UPLOAD } from '@/features/uploads/constants/file-upload';
 import { fileBytesMatch } from '@/features/uploads/utils/image-signature';
 import axiosInstance from '@/shared/api/http-client';
 import { useEffect, useRef, useState } from 'react';
+import useDragReorder from '../../hooks/useDragReorder';
+import DragHandle from '../DragHandle';
 import { GroupLabel } from '../ShapeField/ShapeField.styles';
 import { CardActions, DropZone, GalleryGrid, GalleryRoot, HiddenInput, ImageCard, Thumb, ThumbBadge, ThumbOverlay } from './GalleryField.styles';
 
@@ -50,8 +52,6 @@ export default function GalleryField( { value, onChange, defaultAlt = '', showLa
   const [pending, setPending] = useState( [] );
   const [notice, setNotice] = useState( '' );
   const [dropping, setDropping] = useState( false );
-  const [dragIndex, setDragIndex] = useState( null );
-  const [overIndex, setOverIndex] = useState( null );
   const inputRef = useRef( null );
   // Uploads finish after later renders: they add to the newest list through the newest onChange.
   const latest = useRef( { images, onChange } );
@@ -129,28 +129,8 @@ export default function GalleryField( { value, onChange, defaultAlt = '', showLa
     }
   };
 
-  const cardDrag = index => ( {
-    draggable: true,
-    onDragStart: event => {
-      setDragIndex( index );
-      event.dataTransfer.effectAllowed = 'move';
-    },
-    onDragEnter: () => dragIndex !== null && setOverIndex( index ),
-    onDragOver: event => {
-      if ( dragIndex !== null ) {event.preventDefault();}
-    },
-    onDrop: event => {
-      if ( dragIndex === null ) {return;}
-      event.preventDefault();
-      move( dragIndex, index );
-      setDragIndex( null );
-      setOverIndex( null );
-    },
-    onDragEnd: () => {
-      setDragIndex( null );
-      setOverIndex( null );
-    }
-  } );
+  // A card drags from anywhere on it (images are what people grab); the arrows stay the keyboard way.
+  const drag = useDragReorder( ( from, to ) => move( from, to ), { handle: false } );
 
   return (
     <GalleryRoot data-dropping={ dropping || undefined } { ...dropHandlers }>
@@ -171,9 +151,7 @@ export default function GalleryField( { value, onChange, defaultAlt = '', showLa
             <ImageCard
               component="li"
               key={ image.src }
-              data-dragging={ dragIndex === index || undefined }
-              data-over={ overIndex === index && dragIndex !== index || undefined }
-              { ...cardDrag( index ) }
+              { ...drag.rowProps( index ) }
             >
               <Thumb>
                 <Box component="img" src={ image.src } alt="" draggable={ false } />
@@ -191,6 +169,7 @@ export default function GalleryField( { value, onChange, defaultAlt = '', showLa
                 fullWidth
               />
               <CardActions>
+                { images.length > 1 && <DragHandle /> }
                 <Tooltip title="Move earlier">
                   <Box component="span">
                     <IconButton size="small" aria-label={ `Move image ${index + 1} earlier` } disabled={ index === 0 } onClick={ () => move( index, index - 1 ) }><ArrowBackOutlinedIcon fontSize="small" /></IconButton>

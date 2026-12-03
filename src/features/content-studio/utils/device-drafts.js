@@ -45,3 +45,9 @@ export function removeDraft( key ) {
 }
 
 export const hasDraft = key => Boolean( readDraft( key ) );
+
+/** True when a draft for `key` is kept and still differs from `current` (what is saved). */
+export const hasPendingDraft = ( key, current ) => {
+  const kept = readDraft( key );
+  return Boolean( kept ) && JSON.stringify( kept.value ) !== JSON.stringify( current );
+};

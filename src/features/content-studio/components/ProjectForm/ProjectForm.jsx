@@ -19,13 +19,13 @@ import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { CONFIDENTIALITY, IMAGE_KINDS, MARKETS, PRODUCT_DOMAINS, marketCode } from '@/features/catalogs/places-and-kinds';
-import { monthRange } from '@/features/content/utils/dates';
 import { useEffect, useRef, useState } from 'react';
 import { cleanTechnologies, periodMatchesRole, projectImageKind, projectPeriod } from '../../utils/record-rules';
 import { FormGrid, FormSection } from '../FormLayout';
 import AiWritingPanel from '../AiWritingPanel';
 import GalleryField from '../GalleryField';
 import ListEditor from '../ListEditor';
+import VisibilityField from '../VisibilityField';
 import MonthField from '../MonthField';
 import SuggestField from '../SuggestField';
 import TechnologyPicker from '../TechnologyPicker';
@@ -49,7 +49,6 @@ export default function ProjectForm( { value, onChange, errors = {}, context } )
   const isPublic = value.confidentiality === 'public';
   const images = value.media?.images || [];
   const [choosingRole, setChoosingRole] = useState( !experience || focus === 'role' );
-  const [editingDates, setEditingDates] = useState( () => !periodMatchesRole( value, experience ) );
   const imagesRef = useRef( null );
   const roleStack = cleanTechnologies( experience?.stack, 20 ).filter( name => !( value.technologies || [] ).some( item => item.toLowerCase() === name.toLowerCase() ) );
   const usedTechnologies = [...others.flatMap( item => item.technologies || [] ), ...experiences.flatMap( item => item.stack || [] )];
@@ -102,6 +101,26 @@ export default function ProjectForm( { value, onChange, errors = {}, context } )
         ) }
       </Box>
 
+      <FormSection title="When">
+        { experience && periodMatchesRole( value, experience ) && <Typography component="p" sx={ { fontSize: '.82rem', color: 'text.secondary' } }>{ 'Same months as the role. Change them if the project ran for part of it.' }</Typography> }
+        <FormGrid>
+          <MonthField label="Started" required value={ period.start } onChange={ next => set( '_start', next ) } min={ experience?.start } max={ period.end || experience?.end || undefined } error={ errors.period && !period.start ? errors.period : undefined } />
+          <Box sx={ { display: 'grid', gap: .5 } }>
+            <MonthField label="Ended" value={ period.ongoing ? null : period.end } onChange={ next => set( '_end', next ) } min={ period.start || experience?.start } max={ experience?.end || undefined } disabled={ period.ongoing } error={ errors.period && period.start ? errors.period : undefined } />
+            <FormControlLabel control={ <Switch checked={ period.ongoing } disabled={ Boolean( experience?.end ) && !period.ongoing } onChange={ event => set( '_ongoing', event.target.checked ) } /> } label={ experience?.end ? 'Still running (only while the role is current)' : 'Still running · shown as “Present”' } />
+          </Box>
+          { period.unreadable && <Box data-wide><Alert severity="warning" variant="outlined">{ `The stored period “${value.period}” could not be read. Pick the months again.` }</Alert></Box> }
+        </FormGrid>
+      </FormSection>
+
+      <VisibilityField
+        hidden={ Boolean( value.hidden ) }
+        onChange={ next => set( 'hidden', next || undefined ) }
+        blockedBy={ experience?.hidden ? experience.shortLabel || experience.company : '' }
+        shownHint="Listed under its role on the résumé and on the work page."
+        hiddenHint="Kept here only: the project is left off the public site."
+      />
+
       <FormSection title="The project">
         <TextField label="Project name" required value={ value.title || '' } onChange={ event => set( 'title', event.target.value ) } error={ Boolean( errors.title ) } helperText={ errors.title || 'As people know the product.' } fullWidth slotProps={ labelAbove } />
         <Box sx={ { display: 'grid', gap: .75 } }>
@@ -136,23 +155,6 @@ export default function ProjectForm( { value, onChange, errors = {}, context } )
         ) }
       </FormSection>
 
-      <FormSection title="When">
-        { !editingDates && experience && !errors.period ? (
-          <Typography component="p" sx={ { fontSize: '.9rem' } }>
-            { `Same as your role: ${monthRange( experience.start, experience.end )}${experience.end ? '' : ' (still running)'} · ` }
-            <Link component="button" type="button" onClick={ () => setEditingDates( true ) }>Change dates</Link>
-          </Typography>
-        ) : (
-          <FormGrid>
-            <MonthField label="Started" required value={ period.start } onChange={ next => set( '_start', next ) } min={ experience?.start } max={ period.end || experience?.end || undefined } error={ errors.period && !period.start ? errors.period : undefined } />
-            <Box sx={ { display: 'grid', gap: .5 } }>
-              <MonthField label="Ended" value={ period.ongoing ? null : period.end } onChange={ next => set( '_end', next ) } min={ period.start || experience?.start } max={ experience?.end || undefined } disabled={ period.ongoing } error={ errors.period && period.start ? errors.period : undefined } />
-              <FormControlLabel control={ <Switch checked={ period.ongoing } disabled={ Boolean( experience?.end ) && !period.ongoing } onChange={ event => set( '_ongoing', event.target.checked ) } /> } label={ experience?.end ? 'Still running (only while the role is current)' : 'Still running · shown as “Present”' } />
-            </Box>
-            { period.unreadable && <Box data-wide><Alert severity="warning" variant="outlined">{ `The stored period “${value.period}” could not be read. Pick the months again.` }</Alert></Box> }
-          </FormGrid>
-        ) }
-      </FormSection>
 
       <Box ref={ imagesRef } sx={ { scrollMarginTop: 16 } }>
         <FormSection title="Images" hint="Optional. Shown under the project on the résumé; anyone can open them full size.">
