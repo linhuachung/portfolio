@@ -6,6 +6,10 @@ import { galleryErrors } from './project-gallery.js';
 
 export const CONTENT_KEYS = ['profile', 'experiences', 'projects', 'skills', 'skillsAlsoUsed', 'education', 'about', 'services'];
 
+// Fields an entry may have even when no stored entry has them yet (the shape is learnt from
+// the stored copy). The example gives the type: `hidden: true` keeps a role or project off the site.
+const OPTIONAL_FIELDS = { experiences: { hidden: true }, projects: { hidden: true } };
+
 const MAX_TEXT = 4000;
 const MAX_ITEMS = 60;
 
@@ -90,7 +94,8 @@ export function validateContentUpdate( key, next, current ) {
   if ( !CONTENT_KEYS.includes( key ) ) {return [`${key} is not a content section`];}
   if ( next === undefined ) {return ['Nothing to save'];}
   const errors = [];
-  check( current, next, key, errors );
+  const template = OPTIONAL_FIELDS[key] && Array.isArray( current ) && current.length ? [...current, OPTIONAL_FIELDS[key]] : current;
+  check( template, next, key, errors );
   if ( key === 'projects' ) {errors.push( ...galleryErrors( next ) );}
   return errors.slice( 0, 20 );
 }

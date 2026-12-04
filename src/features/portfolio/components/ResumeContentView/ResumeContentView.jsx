@@ -40,10 +40,12 @@ export default function ResumeContentView() {
   const career = useMemo( () => buildCareerTimeline( experiences, projects ), [experiences, projects] );
   // Without a role in the URL the résumé opens on the current (or latest) role.
   const roleSlug = getAllowedValue( searchParams, 'role', roles, career.lead?.slug );
-  const panel = getAllowedValue( searchParams, 'panel', RESUME_PANELS, 'overview' );
   const roleIndex = career.roles.findIndex( item => item.slug === roleSlug );
   const role = career.roles[roleIndex];
   const roleProjects = projects.filter( item => item.experienceSlug === roleSlug );
+  // A role with no projects on the site has only its overview: no empty Projects tab.
+  const panels = roleProjects.length ? RESUME_PANELS : RESUME_PANELS.slice( 0, 1 );
+  const panel = getAllowedValue( searchParams, 'panel', panels, 'overview' );
   const roleProjectSlugs = roleProjects.map( item => item.slug );
   const projectSlug = getAllowedValue( searchParams, 'project', roleProjectSlugs, roleProjectSlugs[0] );
   const project = roleProjects.find( item => item.slug === projectSlug );
@@ -92,15 +94,15 @@ export default function ResumeContentView() {
   };
 
   const onPanelKeyDown = event => {
-    const currentIndex = RESUME_PANELS.indexOf( panel );
+    const currentIndex = panels.indexOf( panel );
     let nextIndex = null;
-    if ( event.key === 'ArrowLeft' ) {nextIndex = ( currentIndex - 1 + RESUME_PANELS.length ) % RESUME_PANELS.length;}
-    if ( event.key === 'ArrowRight' ) {nextIndex = ( currentIndex + 1 ) % RESUME_PANELS.length;}
+    if ( event.key === 'ArrowLeft' ) {nextIndex = ( currentIndex - 1 + panels.length ) % panels.length;}
+    if ( event.key === 'ArrowRight' ) {nextIndex = ( currentIndex + 1 ) % panels.length;}
     if ( event.key === 'Home' ) {nextIndex = 0;}
-    if ( event.key === 'End' ) {nextIndex = RESUME_PANELS.length - 1;}
+    if ( event.key === 'End' ) {nextIndex = panels.length - 1;}
     if ( nextIndex === null ) {return;}
     event.preventDefault();
-    updateState( { panel: RESUME_PANELS[nextIndex] } );
+    updateState( { panel: panels[nextIndex] } );
     // The event's target is gone by the next frame: find the tabs now, focus after the re-render.
     const tabs = event.currentTarget.parentElement?.querySelectorAll( '[role="tab"]' );
     requestAnimationFrame( () => tabs?.[nextIndex]?.focus() );
@@ -191,6 +193,7 @@ export default function ResumeContentView() {
             roles={ career.roles }
             role={ role }
             panel={ panel }
+            panels={ panels }
             projects={ roleProjects }
             project={ project }
             headingRef={ headingRef }

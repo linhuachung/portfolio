@@ -6,7 +6,6 @@ import Button from '@mui/material/Button';
 import NextLink from 'next/link';
 import { BodyCopy, Kicker } from '../../styles/PublicLayout.styles';
 import { CompanyProjects, ExperienceViewRoot, FactLabel, FactValue, MyPart, NumberedList, OverviewBlock, PanelTab, PartList, PanelTabs, ProjectAside, ProjectMeta, ProjectSelector, ProjectSummary, ProjectTitle, RoleDetail, RoleFacts, RoleGallery, RoleOverview, RolePanel, RoleTitle, TagList } from './ExperienceView.styles';
-import { RESUME_PANELS } from '../../constants/resume';
 import { capitalize } from '../../utils/text';
 import { yearRange } from '../../utils/career';
 import CareerTrack from '../CareerTrack';
@@ -28,7 +27,8 @@ const roleFacts = role => [
   ['Domain', role.domains.join( ', ' )],
   // One project is named by the Projects tab already; only list them when there are several.
   ...( role.projectTitles.length > 1 ? [['Projects', role.projectTitles.join( ' · ' )]] : [] )
-];
+// Market and domain come from the role's projects: a role with none on the site leaves them out.
+].filter( ( [, value] ) => value );
 
 // Only what the role column does not already say: the client, and the period when a role has
 // several projects (each then has its own).
@@ -48,7 +48,7 @@ function Tags( { items, label } ) {
   );
 }
 
-export default function ExperienceView( { roles, role, panel, projects: companyProjects, project, headingRef, trackRef, onPanelChange, onPanelKeyDown, projectHref, onRoleChange, onTimelineKeyDown } ) {
+export default function ExperienceView( { roles, role, panel, panels, projects: companyProjects, project, headingRef, trackRef, onPanelChange, onPanelKeyDown, projectHref, onRoleChange, onTimelineKeyDown } ) {
   const gallery = useProjectGallery( { images: project?.media?.images, title: project?.title } );
   const several = companyProjects.length > 1;
   const showGallery = panel === 'projects' && Boolean( gallery.area );
@@ -77,8 +77,8 @@ export default function ExperienceView( { roles, role, panel, projects: companyP
           { showGallery && <RoleGallery key={ project?.slug }>{ gallery.area }</RoleGallery> }
         </Box>
 
-        <PanelTabs role="tablist" aria-label="Role details" sx={ { '--active': Math.max( 0, RESUME_PANELS.indexOf( panel ) ) } }>
-          { RESUME_PANELS.map( item => (
+        <PanelTabs role="tablist" aria-label="Role details" sx={ { '--active': Math.max( 0, panels.indexOf( panel ) ), '--count': panels.length } }>
+          { panels.map( item => (
             <PanelTab
               type="button"
               role="tab"

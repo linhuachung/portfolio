@@ -18,6 +18,8 @@ import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { FACT_LABELS, INDUSTRIES } from '@/features/catalogs/places-and-kinds';
+import useDragReorder, { DRAG_ROW_SX, moveItem } from '../../hooks/useDragReorder';
+import DragHandle from '../DragHandle';
 import { LINK_PREFIXES, TEXT_LIMITS, blankService, handleOf, industriesFromProjects, linkFrom, unbackedSkills } from '../../utils/site-text-rules';
 import { FormGrid, FormSection } from '../FormLayout';
 import ListEditor from '../ListEditor';
@@ -30,9 +32,9 @@ const LOCATIONS = ['Ho Chi Minh City, Vietnam', 'Hanoi, Vietnam', 'Da Nang, Viet
 
 const counter = ( text, limit ) => `${String( text || '' ).length}/${limit}`;
 
-function Card( { title, actions, children } ) {
+function Card( { title, actions, children, ...rest } ) {
   return (
-    <Box sx={ { display: 'grid', gap: 2, p: 2, border: 1, borderColor: 'divider', borderRadius: 2 } }>
+    <Box { ...rest } sx={ { ...DRAG_ROW_SX, display: 'grid', gap: 2, p: 2, border: 1, borderColor: 'divider', borderRadius: 2 } }>
       <Box sx={ { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 } }>
         <Typography component="h4" sx={ { m: 0, fontSize: '.9rem', fontWeight: 600 } }>{ title }</Typography>
         <Box sx={ { display: 'flex', alignItems: 'center' } }>{ actions }</Box>
@@ -42,9 +44,10 @@ function Card( { title, actions, children } ) {
   );
 }
 
-function MoveButtons( { index, count, noun, onMove, onRemove } ) {
+function MoveButtons( { index, count, noun, onMove, onRemove, handle } ) {
   return (
     <>
+      { count > 1 && handle && <DragHandle { ...handle } /> }
       <IconButton size="small" aria-label={ `Move ${noun} ${index + 1} up` } disabled={ index === 0 } onClick={ () => onMove( index, -1 ) }><ArrowUpwardOutlinedIcon fontSize="small" /></IconButton>
       <IconButton size="small" aria-label={ `Move ${noun} ${index + 1} down` } disabled={ index === count - 1 } onClick={ () => onMove( index, 1 ) }><ArrowDownwardOutlinedIcon fontSize="small" /></IconButton>
       { count > 1 && <Button size="small" color="error" startIcon={ <DeleteOutlineOutlinedIcon fontSize="small" /> } onClick={ onRemove }>Remove</Button> }
@@ -184,13 +187,15 @@ export function ServicesForm( { value, onChange, errors = {}, context } ) {
   const services = Array.isArray( value ) ? value : [];
   const projects = context?.projects || [];
   const setService = ( index, patch ) => onChange( services.map( ( service, position ) => ( position === index ? { ...service, ...patch } : service ) ) );
+  const drag = useDragReorder( ( from, to ) => onChange( moveItem( services, from, to ) ) );
   return (
     <Box sx={ { display: 'grid', gap: 2 } }>
       { services.map( ( service, index ) => (
         <Card
           key={ service.slug || index }
+          { ...drag.rowProps( index ) }
           title={ `${String( index + 1 ).padStart( 2, '0' )} · ${service.title || 'New area'}` }
-          actions={ <MoveButtons index={ index } count={ services.length } noun="area" onMove={ ( at, step ) => onChange( moved( services, at, step ) ) } onRemove={ () => onChange( services.filter( ( _, position ) => position !== index ) ) } /> }
+          actions={ <MoveButtons index={ index } count={ services.length } noun="area" handle={ drag.handleProps( index ) } onMove={ ( at, step ) => onChange( moved( services, at, step ) ) } onRemove={ () => onChange( services.filter( ( _, position ) => position !== index ) ) } /> }
         >
           <FormGrid>
             <TextField label="Title" required value={ service.title || '' } onChange={ event => setService( index, { title: event.target.value } ) } helperText="The tab name, e.g. Frontend Engineering" fullWidth slotProps={ labelAbove } />
@@ -217,6 +222,7 @@ export function ServicesForm( { value, onChange, errors = {}, context } ) {
 export function SkillsForm( { value, onChange, errors = {}, context } ) {
   const groups = Array.isArray( value ) ? value : [];
   const setGroup = ( index, patch ) => onChange( groups.map( ( group, position ) => ( position === index ? { ...group, ...patch } : group ) ) );
+  const drag = useDragReorder( ( from, to ) => onChange( moveItem( groups, from, to ) ) );
   return (
     <Box sx={ { display: 'grid', gap: 2 } }>
       { groups.map( ( group, index ) => {
@@ -224,8 +230,9 @@ export function SkillsForm( { value, onChange, errors = {}, context } ) {
         return (
           <Card
             key={ index }
+            { ...drag.rowProps( index ) }
             title={ group.group || `Group ${index + 1}` }
-            actions={ <MoveButtons index={ index } count={ groups.length } noun="group" onMove={ ( at, step ) => onChange( moved( groups, at, step ) ) } onRemove={ () => onChange( groups.filter( ( _, position ) => position !== index ) ) } /> }
+            actions={ <MoveButtons index={ index } count={ groups.length } noun="group" handle={ drag.handleProps( index ) } onMove={ ( at, step ) => onChange( moved( groups, at, step ) ) } onRemove={ () => onChange( groups.filter( ( _, position ) => position !== index ) ) } /> }
           >
             <TextField label="Group name" required value={ group.group || '' } onChange={ event => setGroup( index, { group: event.target.value } ) } error={ Boolean( errors[`group-${index}`] ) } helperText={ errors[`group-${index}`] || 'e.g. Frontend' } fullWidth slotProps={ labelAbove } />
             <TechnologyPicker

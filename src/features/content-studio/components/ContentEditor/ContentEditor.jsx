@@ -5,7 +5,8 @@ import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
-import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
 import AdminDialog from '@/features/admin-shell/components/AdminDialog';
 import useConfirm from '@/features/admin-shell/hooks/useConfirm';
 import { inkButtonSx } from '@/features/admin-shell/styles/Admin.styles';
@@ -15,6 +16,9 @@ import { TOAST_STATUS } from '@/shared/constants/toast';
 import { pruneEmpty } from '../../utils/content-form';
 import { readDraft, removeDraft, writeDraft } from '../../utils/device-drafts';
 import ShapeField from '../ShapeField';
+
+// Read out by screen readers ("Unsaved changes"), not shown: the Discard button says it on screen.
+const VISUALLY_HIDDEN = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' };
 
 /**
  * Edits one value (a record or a whole section) in the admin dialog. `example` gives
@@ -53,23 +57,28 @@ export default function ContentEditor( { open, title, subtitle, value, example, 
     }
   }, [open, value] );
 
-  // A draft kept on this device for this record, offered back when the dialog opens.
-  const [restorable, setRestorable] = useState( null );
+  // A draft kept on this device for this record opens in the form, where it was left; a note
+  // says it is not published yet. `resumedAt` is when that draft was kept.
+  const [resumedAt, setResumedAt] = useState( null );
   useEffect( () => {
     if ( !open || !draftKey ) {
-      setRestorable( null );
+      setResumedAt( null );
       return;
     }
     const kept = readDraft( draftKey );
-    setRestorable( kept && JSON.stringify( kept.value ) !== JSON.stringify( value ) ? kept : null );
+    const pending = kept && JSON.stringify( kept.value ) !== JSON.stringify( value );
+    // A draft that matches what is saved (edited back, or saved elsewhere) has nothing to bring back: drop it.
+    if ( kept && !pending ) {removeDraft( draftKey );}
+    if ( pending ) {setEdit( { source: value, draft: kept.value } );}
+    setResumedAt( pending ? kept.savedAt : null );
   }, [open, draftKey, value] );
 
   // Unsaved edits are written to this device a moment after typing stops.
   useEffect( () => {
-    if ( !open || !draftKey || !dirty || restorable ) {return undefined;}
+    if ( !open || !draftKey || !dirty ) {return undefined;}
     const timer = setTimeout( () => writeDraft( draftKey, draft ), 600 );
     return () => clearTimeout( timer );
-  }, [open, draftKey, dirty, draft, restorable] );
+  }, [open, draftKey, dirty, draft] );
 
   const save = () => {
     if ( problems ) {
@@ -101,7 +110,7 @@ export default function ContentEditor( { open, title, subtitle, value, example, 
     if ( dirty && draftKey ) {
       // Nothing is lost: the edits stay on this device until saved or discarded.
       if ( writeDraft( draftKey, draft ) ) {
-        Toast( { title: 'Kept as a draft on this device. It is not on the site yet.', type: TOAST_STATUS.info } );
+        Toast( { title: 'Your changes are kept on this device. Open it again to carry on; they are not on the site yet.', type: TOAST_STATUS.info } );
         onClose();
         return;
       }
@@ -113,7 +122,7 @@ export default function ContentEditor( { open, title, subtitle, value, example, 
 
   const discardDraft = () => {
     if ( draftKey ) {removeDraft( draftKey );}
-    setRestorable( null );
+    setResumedAt( null );
     setDraft( value );
     keepFocus();
   };
@@ -144,17 +153,22 @@ export default function ContentEditor( { open, title, subtitle, value, example, 
         labelId="content-editor-title"
         footer={ (
           <>
+            { /* Three things only: delete (a quiet icon, confirmed before it acts), then Close — or
+                 Discard while there are changes, which is what tells you there are some — and Save. */ }
             { onDelete && (
-              <Button color="error" startIcon={ busy === 'delete' ? <CircularProgress size={ 16 } color="inherit" /> : <DeleteOutlineOutlinedIcon /> } onClick={ requestDelete } disabled={ Boolean( busy ) }>
-                { deleteLabel }
-              </Button>
+              <Tooltip title={ deleteLabel }>
+                <Box component="span">
+                  <IconButton color="error" aria-label={ deleteLabel } onClick={ requestDelete } disabled={ Boolean( busy ) }>
+                    { busy === 'delete' ? <CircularProgress size={ 18 } color="inherit" /> : <DeleteOutlineOutlinedIcon /> }
+                  </IconButton>
+                </Box>
+              </Tooltip>
             ) }
             <Box sx={ { flex: 1 } } />
-            <Typography component="span" sx={ { color: dirty ? 'warning.main' : 'text.secondary', fontSize: '.82rem', fontWeight: dirty ? 600 : 400 } } aria-live="polite">
-              { dirty ? 'Unsaved changes' : 'No changes yet' }
-            </Typography>
-            { dirty && draftKey && <Button color="inherit" onClick={ discardDraft } disabled={ Boolean( busy ) }>Discard changes</Button> }
-            <Button color="inherit" onClick={ requestClose } disabled={ Boolean( busy ) }>{ dirty && draftKey ? 'Close' : 'Cancel' }</Button>
+            <Box component="span" aria-live="polite" sx={ VISUALLY_HIDDEN }>{ dirty ? 'Unsaved changes' : '' }</Box>
+            { dirty
+              ? <Button color="inherit" onClick={ discardDraft } disabled={ Boolean( busy ) }>Discard</Button>
+              : <Button color="inherit" onClick={ requestClose } disabled={ Boolean( busy ) }>Close</Button> }
             <Button
               variant="contained"
               onClick={ save }
@@ -167,19 +181,9 @@ export default function ContentEditor( { open, title, subtitle, value, example, 
           </>
         ) }
       >
-        { restorable && (
-          <Alert
-            severity="info"
-            variant="outlined"
-            sx={ { mb: 2.5 } }
-            action={ (
-              <>
-                <Button color="inherit" size="small" onClick={ () => { setDraft( restorable.value ); setRestorable( null ); keepFocus(); } }>Restore</Button>
-                <Button color="inherit" size="small" onClick={ discardDraft }>Discard</Button>
-              </>
-            ) }
-          >
-            { `You have unsaved changes from ${new Date( restorable.savedAt ).toLocaleString( 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' } )}, kept on this device only.` }
+        { resumedAt && dirty && (
+          <Alert severity="warning" variant="outlined" sx={ { mb: 2.5 } }>
+            { `Your unsaved changes from ${new Date( resumedAt ).toLocaleString( 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' } )} are back below. They are on this device only: Save and publish to put them on the site, or Discard to go back to the published version.` }
           </Alert>
         ) }
         { error && <Alert ref={ errorRef } tabIndex={ -1 } severity="error" variant="outlined" sx={ { mb: 2.5 } }>{ error }</Alert> }

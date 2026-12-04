@@ -16,6 +16,8 @@ import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 import { blankFrom, isLongText, kindOf, labelFor, linesToList, pairsToText, textToPairs, unionOf } from '../../utils/content-form';
 import { hintFor } from '../../utils/field-hints';
+import useDragReorder, { DRAG_ROW_SX, moveItem } from '../../hooks/useDragReorder';
+import DragHandle from '../DragHandle';
 import GalleryField from '../GalleryField';
 import { FieldGrid, GroupLabel, ItemList } from './ShapeField.styles';
 
@@ -40,6 +42,10 @@ function ListOfGroups( { name, value, sample, onChange, itemNoun } ) {
     onChange( next );
     setOpen( index + step );
   };
+  const drag = useDragReorder( ( from, to ) => {
+    onChange( moveItem( items, from, to ) );
+    setOpen( to );
+  } );
   const add = () => {
     onChange( [...items, blankFrom( union )] );
     setOpen( items.length );
@@ -55,6 +61,8 @@ function ListOfGroups( { name, value, sample, onChange, itemNoun } ) {
         { items.map( ( item, index ) => (
           <Accordion
             key={ index }
+            { ...drag.rowProps( index ) }
+            sx={ DRAG_ROW_SX }
             expanded={ open === index }
             onChange={ ( _, expanded ) => setOpen( expanded ? index : -1 ) }
             disableGutters
@@ -71,6 +79,7 @@ function ListOfGroups( { name, value, sample, onChange, itemNoun } ) {
                 onChange={ next => onChange( items.map( ( current, position ) => ( position === index ? next : current ) ) ) }
               />
               <Box sx={ { display: 'flex', gap: .5, mt: 2, pt: 1.5, borderTop: 1, borderColor: 'divider' } }>
+                { items.length > 1 && <DragHandle { ...drag.handleProps( index ) } /> }
                 <IconButton size="small" aria-label="Move up" disabled={ index === 0 } onClick={ () => move( index, -1 ) }><ArrowUpwardOutlinedIcon fontSize="small" /></IconButton>
                 <IconButton size="small" aria-label="Move down" disabled={ index === items.length - 1 } onClick={ () => move( index, 1 ) }><ArrowDownwardOutlinedIcon fontSize="small" /></IconButton>
                 <Button size="small" color="error" startIcon={ <DeleteOutlineOutlinedIcon fontSize="small" /> } onClick={ () => onChange( items.filter( ( _, position ) => position !== index ) ) } sx={ { ml: 'auto' } }>

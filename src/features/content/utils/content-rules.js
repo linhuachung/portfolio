@@ -33,6 +33,7 @@ const RULES = {
       if ( isMonthValue( role.start ) && isMonthValue( role.end ) && role.end < role.start ) {errors.push( `${label( role, index )}: it ends before it starts` );}
     } );
     if ( list.filter( role => !role.end ).length > 1 ) {errors.push( 'Only one role can be current.' );}
+    if ( list.every( role => role.hidden ) ) {errors.push( 'Keep at least one role on the public site: the résumé is built around them.' );}
     const slugs = new Set( list.map( role => role.slug ) );
     ( related.projects || [] ).forEach( project => {
       if ( !slugs.has( project.experienceSlug ) ) {errors.push( `${project.title} still belongs to a role that would be removed. Move or delete it first.` );}

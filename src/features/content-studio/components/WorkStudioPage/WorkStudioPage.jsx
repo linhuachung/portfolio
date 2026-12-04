@@ -41,7 +41,7 @@ import {
 import ExperienceForm from '../ExperienceForm';
 import ProjectForm from '../ProjectForm';
 import StudioState from '../StudioState';
-import { hasDraft } from '../../utils/device-drafts';
+import { hasDraft, hasPendingDraft } from '../../utils/device-drafts';
 import { AddBar, ProjectList, ProjectRow, RoleHeader, RoleSection } from './WorkStudioPage.styles';
 
 /** The project row's menu: copy it, or go straight to its images. */
@@ -168,7 +168,9 @@ export default function WorkStudioPage() {
                       <Typography component="p">{ `${role.role} · ${role.dates}` }</Typography>
                     </Box>
                     <Box data-meta>
-                      { ( hasDraft( `experiences:${role.slug}` ) || hasDraft( `projects:new:${role.slug}` ) ) && <StateBadge component="span" $tone="caution">Draft on this device</StateBadge> }
+                      { hasPendingDraft( `experiences:${role.slug}`, role ) && <StateBadge component="span" $tone="caution">Draft on this device</StateBadge> }
+                      { hasDraft( `projects:new:${role.slug}` ) && <StateBadge component="span" $tone="caution">Unsaved new project</StateBadge> }
+                      { role.hidden && <StateBadge component="span" $tone="neutral">Hidden from site</StateBadge> }
                       { isCurrent && <StateBadge component="span" $tone="positive">Current</StateBadge> }
                       <Typography component="span">{ `${roleProjects.length} ${roleProjects.length === 1 ? 'project' : 'projects'}` }</Typography>
                     </Box>
@@ -189,7 +191,8 @@ export default function WorkStudioPage() {
                             <Typography component="p">{ [project.period, project.domain, project.market].filter( Boolean ).join( ' · ' ) }</Typography>
                           </Box>
                           <Box data-meta>
-                            { hasDraft( `projects:${project.slug}` ) && <StateBadge component="span" $tone="caution">Draft on this device</StateBadge> }
+                            { hasPendingDraft( `projects:${project.slug}`, project ) && <StateBadge component="span" $tone="caution">Draft on this device</StateBadge> }
+                            { ( project.hidden || role.hidden ) && <StateBadge component="span" $tone="neutral">{ project.hidden ? 'Hidden from site' : 'Hidden with its company' }</StateBadge> }
                             <StateBadge component="span" $tone={ project.confidentiality === 'public' ? 'positive' : 'neutral' }>{ project.confidentiality === 'public' ? 'Public' : 'Internal' }</StateBadge>
                             <Typography component="span">{ images ? `${images} ${images === 1 ? 'image' : 'images'}` : 'No images' }</Typography>
                           </Box>
@@ -202,7 +205,7 @@ export default function WorkStudioPage() {
                     } ) }
                   </ProjectList>
                   <Button size="small" color="inherit" startIcon={ <AddOutlinedIcon /> } onClick={ () => addProject( role ) } sx={ { mt: 1, border: 1, borderStyle: 'dashed', borderColor: 'divider', width: '100%', justifyContent: 'flex-start', px: 2, py: 1 } }>
-                    { `Add project to ${role.shortLabel || role.company}` }
+                    { hasDraft( `projects:new:${role.slug}` ) ? `Continue the unsaved project for ${role.shortLabel || role.company}` : `Add project to ${role.shortLabel || role.company}` }
                   </Button>
                 </AccordionDetails>
               </Accordion>
