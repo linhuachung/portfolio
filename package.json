@@ -8,8 +8,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "lint:fix": "next lint --fix",
+    "lint": "eslint . --ext .js,.jsx,.mjs --max-warnings 0",
+    "lint:fix": "eslint . --ext .js,.jsx,.mjs --fix",
     "test": "node --test tests/*.test.js",
     "test:browser": "playwright test",
     "prisma:generate": "npx prisma generate",
@@ -18,10 +18,13 @@
     "prisma:studio": "npx prisma studio",
     "content:import": "node prisma/import-site-content.mjs",
     "prepare": "husky",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test-coverage-lines=90 --test-coverage-branches=75 --test-coverage-functions=90 tests/*.test.js",
+    "audit": "npm audit --omit=dev --audit-level=high",
+    "check": "npm run lint && npm run test:coverage && npm run audit"
   },
   "lint-staged": {
-    "*.{js,jsx}": [
+    "*.{js,jsx,mjs}": [
       "eslint --fix"
     ]
   },
@@ -41,7 +44,7 @@
     "@mui/material-nextjs": "^9.5.0",
     "@mui/x-date-pickers": "^9.18.0",
     "@prisma/client": "^6.5.0",
-    "axios": "1.20.0",
+    "axios": "1.23.0",
     "bcryptjs": "^3.0.3",
     "dayjs": "^1.11.23",
     "form-data": "4.0.6",
@@ -62,5 +65,8 @@
     "lint-staged": "^16.2.7",
     "prisma": "^6.5.0",
     "turbo": "^2.11.18"
+  },
+  "engines": {
+    "node": ">=22.8.0 <23"
   }
 }
