@@ -28,6 +28,8 @@ axiosInstance.interceptors.response.use(
       return axiosInstance( error.config );
     } catch ( refreshError ) {
       if ( typeof window !== 'undefined' ) {
+        // A full page load on purpose: it drops every piece of signed-in state.
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
         window.location.href = '/admin/login';
       }
       return Promise.reject( refreshError );

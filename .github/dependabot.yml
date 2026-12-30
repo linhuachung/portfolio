@@ -10,3 +10,14 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Prisma 7 has no MongoDB support; Prisma 8 needs a rewrite of the data layer.
+      - dependency-name: prisma
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@prisma/client"
+        update-types: ["version-update:semver-major"]
+      # eslint-plugin-react (inside eslint-config-next) crashes on ESLint 10.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
