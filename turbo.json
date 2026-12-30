@@ -7,7 +7,13 @@
       ],
       "cache": false
     },
-    "test": {
+    "test:coverage": {
+      "tags": [
+        "ci"
+      ],
+      "cache": false
+    },
+    "audit": {
       "tags": [
         "ci"
       ],
