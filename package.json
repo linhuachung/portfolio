@@ -8,8 +8,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint . --ext .js,.jsx,.mjs --max-warnings 0",
-    "lint:fix": "eslint . --ext .js,.jsx,.mjs --fix",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
     "test": "node --test tests/*.test.js",
     "test:browser": "playwright test",
     "prisma:generate": "npx prisma generate",
@@ -32,41 +32,46 @@
     "seed": "node prisma/seed.js"
   },
   "overrides": {
-    "postcss": "8.5.31"
+    "postcss": "8.5.31",
+    "effect": "3.22.6",
+    "deepmerge-ts": "8.0.3"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@hookform/resolvers": "^3.10.0",
-    "@mui/icons-material": "^9.5.0",
-    "@mui/material": "^9.5.0",
-    "@mui/material-nextjs": "^9.5.0",
-    "@mui/x-date-pickers": "^9.18.0",
-    "@prisma/client": "^6.5.0",
+    "@hookform/resolvers": "^7.1.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "@mui/material-nextjs": "^9.6.0",
+    "@mui/x-date-pickers": "^9.20.0",
+    "@prisma/client": "^6.19.3",
     "axios": "1.23.0",
     "bcryptjs": "^3.0.3",
     "dayjs": "^1.11.23",
-    "form-data": "4.0.6",
-    "next": "15.5.29",
-    "react": "^18",
-    "react-dom": "^18",
-    "react-hook-form": "^7.54.2",
-    "react-spinners": "^0.15.0",
-    "resend": "6.34.1",
-    "yup": "^1.6.1"
+    "form-data": "^4.0.7",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
+    "react-spinners": "^0.20.0",
+    "resend": "^6.51.2",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
-    "eslint": "^8",
-    "eslint-config-next": "15.5.29",
-    "eslint-plugin-react-refresh": "^0.4.19",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
     "husky": "^9.1.7",
-    "lint-staged": "^16.2.7",
-    "prisma": "^6.5.0",
+    "lint-staged": "^17.7.1",
+    "prisma": "^6.19.3",
     "turbo": "^2.11.18"
   },
   "engines": {
-    "node": ">=22.8.0 <23"
+    "node": ">=22.22.1 <23"
   }
 }

@@ -8,10 +8,6 @@ const nextConfig = {
   devIndicators: false,
   // A second build folder (NEXT_DIST_DIR) lets a production build run beside `next dev`.
   distDir: process.env.NEXT_DIST_DIR || '.next',
-  eslint: {
-    // Lint all source, not only Next's default folders.
-    dirs: ['src', 'prisma', 'tests']
-  },
   // Single source for the public résumé link (content/public-content.js points here).
   async redirects() {
     return [{

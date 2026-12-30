@@ -1,6 +1,6 @@
 # Lin Hua Chung - Frontend Developer Portfolio
 
-A modern, responsive portfolio website built with Next.js 14, showcasing my work as a Frontend Developer with 3+ years of experience in ReactJS, NextJS, and modern web technologies.
+A modern, responsive portfolio website built with Next.js 16, showcasing my work as a Frontend Developer with 3+ years of experience in ReactJS, NextJS, and modern web technologies.
 
 ## 🚀 Features
 
@@ -15,12 +15,12 @@ A modern, responsive portfolio website built with Next.js 14, showcasing my work
 
 ## 🛠️ Tech Stack
 
-- **Framework**: Next.js 15 (App Router)
+- **Framework**: Next.js 16 (App Router), React 19
 - **UI**: MUI with Emotion styled components (theme in `src/shared/theme`)
 - **Forms**: React Hook Form + Yup
 - **Database**: Prisma with MongoDB
 - **Email**: Resend
-- **Authentication**: HS256 tokens in httpOnly cookies, verified in middleware and in each admin route
+- **Authentication**: HS256 tokens in httpOnly cookies, verified in the proxy and in each admin route
 
 ## 📁 Project Structure
 
@@ -43,7 +43,7 @@ src/
 │   ├── hooks/  providers/  theme/  api/ (http client)  constants/  utils/  assets/
 ├── server/                 # Server infrastructure: db, http, email, security, utils
 ├── content/                # Static portfolio content (public-content.js)
-└── middleware.js
+└── proxy.js
 prisma/  tests/  public/
 ```
 

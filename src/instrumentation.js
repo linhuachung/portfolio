@@ -16,6 +16,5 @@ export async function onRequestError( error, request, context ) {
     return;
   }
   // Edge runtime (middleware): the same shape, without the Node-only request context.
-  // eslint-disable-next-line no-console
   console.error( JSON.stringify( { time: new Date().toISOString(), level: 'error', event: 'request_error', ...fields, error: { name: error?.name, message: error?.message } } ) );
 }

@@ -1,6 +1,6 @@
 # Working in this repository
 
-Next.js 15 (App Router), React 18, MUI, Prisma on MongoDB. JavaScript only. Node 22.
+Next.js 16 (App Router), React 19, MUI, Prisma on MongoDB. JavaScript only. Node 22.
 
 ## Commands
 - `npm run dev`: local server

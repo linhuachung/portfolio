@@ -65,6 +65,8 @@ export function useUserForm() {
       } catch ( error ) {
         if ( error.response?.status === 401 || error.response?.data?.status === 401 ) {
           if ( typeof window !== 'undefined' ) {
+            // A full page load on purpose: it drops every piece of signed-in state.
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
             window.location.href = '/admin/login';
             return;
           }
