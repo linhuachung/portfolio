@@ -24,7 +24,7 @@
     "check": "npm run lint && npm run test:coverage && npm run audit"
   },
   "lint-staged": {
-    "*.{js,jsx}": [
+    "*.{js,jsx,mjs}": [
       "eslint --fix"
     ]
   },
@@ -67,6 +67,6 @@
     "turbo": "^2.11.18"
   },
   "engines": {
-    "node": "22.x"
+    "node": ">=22.8.0 <23"
   }
 }
