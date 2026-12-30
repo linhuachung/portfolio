@@ -41,7 +41,7 @@
     "@mui/material-nextjs": "^9.5.0",
     "@mui/x-date-pickers": "^9.18.0",
     "@prisma/client": "^6.5.0",
-    "axios": "1.20.0",
+    "axios": "1.22.0",
     "bcryptjs": "^3.0.3",
     "dayjs": "^1.11.23",
     "form-data": "4.0.6",
